@@ -31,7 +31,7 @@ In the [battle screenshot](../images/battle.png), wide flat wedges stretch from 
 | Sound cuts out | The launcher sets `PULSE_LATENCY_MSEC=60` | Confirmed on the Pi |
 | Black screen after Alt+Tab | Don't switch away while playing | Avoided, not fixed |
 
-Others who shared these fixes are credited in [sources](sources.md).
+The fixes are credited in [sources](sources.md).
 
 ## Log messages you can ignore
 
