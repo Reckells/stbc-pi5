@@ -29,7 +29,7 @@ In the [battle screenshot](../images/battle.png), wide flat wedges stretch from 
 | Startup logos and cutscenes play small in the top-left corner | Wine's `EmulateModeset` setting ([setup step 4](../README.md#4-make-the-videos-fill-the-screen)) | Confirmed on the Pi for the startup logo and cutscenes |
 | Game fills only part of the screen | The launcher switches the display to 1280x1024 | Confirmed on the Pi |
 | Sound cuts out | The launcher sets `PULSE_LATENCY_MSEC=60` | Confirmed on the Pi |
-| Black screen after Alt+Tab | Don't switch away while playing | Avoided, not fixed |
+| Black screen after Alt+Tab, seen once on 2 December | Probably the same `EmulateModeset` setting, though the launcher was also added after the black screen was seen | No longer happens. On 24 December the picture came back after switching away once each from the startup videos, the main menu and the game itself |
 
 The fixes are credited in [sources](sources.md).
 

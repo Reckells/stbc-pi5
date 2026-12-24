@@ -101,7 +101,7 @@ In the game, open **Configure** and set the resolution to **1280x1024** and **Co
 
 ## If something goes wrong
 
-- **The screen goes black after Alt+Tab.** The game loses its picture when you switch away. Close it with `WINEPREFIX=~/.wine-stbc wineserver -k` and avoid Alt+Tab while playing.
+- **The screen stays black after Alt+Tab.** Check that you've done [step 4](#4-make-the-videos-fill-the-screen). With that setting on, the picture came back every time in testing. If it doesn't, close the game with `WINEPREFIX=~/.wine-stbc wineserver -k`. Save before switching away during a mission, just in case.
 - **The sound still cuts out.** Change `60` to `90` in `~/bin/stbc-launch.sh`.
 - **The desktop is stuck at 1280x1024.** Run `wlr-randr` to see your display's name, then `wlr-randr --output HDMI-A-2 --mode 1920x1080` with your own name and resolution.
 - **The game crashes.** The newest log is always at `~/stbc-log.txt`. See [known issues](docs/known-issues.md) for which messages are harmless.
