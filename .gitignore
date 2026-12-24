@@ -1,0 +1,7 @@
+# Personal reports and logs: these can contain usernames, IP addresses and Wi-Fi names
+pi5-sysinfo-*.txt
+*.log
+
+# Game files are not ours to share
+*.exe
+*.bin

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bridge Commander
+Comment=Star Trek: Bridge Commander (Box64 + Wine)
+Exec=@HOME@/bin/stbc-launch.sh
+Icon=applications-games
+Terminal=false
+Categories=Game;
+StartupNotify=false

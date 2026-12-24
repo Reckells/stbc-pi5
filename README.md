@@ -1,0 +1,123 @@
+# Star Trek: Bridge Commander on a Raspberry Pi 5
+
+The full single-player campaign of *Star Trek: Bridge Commander* (2002, GOG release), played from start to finish on a Raspberry Pi 5 using Box64 and Wine.
+
+This repository holds the setup steps, a one-click launcher and the problems found along the way. It contains no game files, so you need your own copy of the game.
+
+![A battle in Bridge Commander running on the Pi 5 at 1280x1024](images/battle.png)
+
+## Tested setup
+
+| Part | Used here |
+| --- | --- |
+| Board | Raspberry Pi 5, 8 GB |
+| Storage | 1 TB Kingston NVMe drive (SNV2S1000G) |
+| System | Raspberry Pi OS 64-bit (Trixie), labwc desktop on Wayland |
+| Kernel | 6.18, 4K page size (`kernel8.img`) |
+| Graphics driver | Mesa 26.2.7 |
+| Box64 | 0.4.5 |
+| Wine | 11.4 |
+| Game | GOG offline installer, unmodded |
+| Input | Keyboard and mouse |
+
+Versions were recorded on 2 December 2026. The campaign was finished on 24 December 2026.
+
+## Setup
+
+### 1. Install Box64 and Wine
+
+Install [Pi-Apps](https://github.com/Botspot/pi-apps):
+
+```bash
+wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bash
+```
+
+Open Pi-Apps, go to **Tools > Emulation**, and install **Box64** and then **Wine (x64)**. When it offers to switch to the 4K page size kernel, accept, then reboot.
+
+Check the result:
+
+```bash
+getconf PAGESIZE    # should print 4096
+box64 --version
+wine --version
+```
+
+### 2. Install the game
+
+Bridge Commander gets its own Wine folder, so its settings can't affect other games. Download the GOG offline installer to `~/Downloads`, then run:
+
+```bash
+WINEPREFIX=~/.wine-stbc wineboot
+WINEPREFIX=~/.wine-stbc wine ~/Downloads/setup_*.exe
+```
+
+If you have other GOG installers in that folder, type the full file name instead of `setup_*.exe`. Keep the default install path, skip any DirectX extras, and choose **Exit** instead of **Launch** at the end.
+
+### 3. Install the launcher
+
+Download this repository, open a terminal in its folder, and run:
+
+```bash
+mkdir -p ~/bin ~/.local/share/applications
+install -m 755 launcher/stbc-launch.sh ~/bin/
+sed "s|@HOME@|$HOME|" launcher/stbc.desktop.in > ~/.local/share/applications/stbc.desktop
+```
+
+**Bridge Commander** then appears under **Menu > Games**. If it doesn't, log out and back in.
+
+### 4. Make the videos fill the screen
+
+The game plays its logos and cutscenes at 640x480, and the Pi's desktop leaves that picture in the top-left corner. This setting makes Wine enlarge it. Close the game and run it once:
+
+```bash
+WINEPREFIX=~/.wine-stbc wine reg add 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v EmulateModeset /d Y /f
+```
+
+| Before | After |
+| --- | --- |
+| ![Startup logo in the top-left corner](images/startup-before.png) | ![Startup logo filling the width of the screen](images/startup-after.png) |
+
+Thin black bars above and below the videos are normal, because the videos are 4:3 and the screen mode is 5:4.
+
+To undo it:
+
+```bash
+WINEPREFIX=~/.wine-stbc wine reg delete 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v EmulateModeset /f
+```
+
+### 5. Set the in-game graphics
+
+In the game, open **Configure** and set the resolution to **1280x1024** and **Color depth** to **HIGH**. 1280x1024 is the highest resolution used here. Widescreen would need a community patch, which hasn't been tried.
+
+## What the launcher does
+
+[`stbc-launch.sh`](launcher/stbc-launch.sh):
+
+- switches the display to 1280x1024 so the game fills the screen, then restores the previous resolution, even after a crash
+- sets `PULSE_LATENCY_MSEC=60` for the game, to stop the sound cutting out
+- finds the display and `stbc.exe` by itself
+- saves a log of each run in `~/stbc-logs/`, keeping the newest 10
+- refuses to start a second copy
+
+## If something goes wrong
+
+- **The screen goes black after Alt+Tab.** The game loses its picture when you switch away. Close it with `WINEPREFIX=~/.wine-stbc wineserver -k` and avoid Alt+Tab while playing.
+- **The sound still cuts out.** Change `60` to `90` in `~/bin/stbc-launch.sh`.
+- **The desktop is stuck at 1280x1024.** Run `wlr-randr` to see your display's name, then `wlr-randr --output HDMI-A-2 --mode 1920x1080` with your own name and resolution.
+- **The game crashes.** The newest log is always at `~/stbc-log.txt`. See [known issues](docs/known-issues.md) for which messages are harmless.
+
+[`scripts/pi5-sysinfo.sh`](scripts/pi5-sysinfo.sh) writes a report on the Pi's hardware, drivers, Box64 and Wine to your home folder. It changes nothing and doesn't need `sudo`. **Read the report before posting it anywhere:** it includes your username, hostname, IP address and Wi-Fi name.
+
+## Optional: faster NVMe
+
+The Pi 5 runs NVMe drives at PCIe Gen 2 by default. Adding this line under `[all]` at the end of `/boot/firmware/config.txt` and rebooting switches to Gen 3:
+
+```ini
+dtparam=pciex1_gen=3
+```
+
+It worked on this Pi, but the Pi 5 isn't certified for Gen 3 speeds. If the Pi won't boot or shows disk errors, remove the line. The game doesn't need it.
+
+## Credits
+
+[Box64](https://github.com/ptitSeb/box64), [Wine](https://www.winehq.org/) and [Pi-Apps](https://github.com/Botspot/pi-apps) do the heavy lifting. This is an unofficial fan project. Star Trek and Bridge Commander belong to their respective owners, and the screenshots are shown only to document the setup.
