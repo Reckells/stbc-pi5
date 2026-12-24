@@ -120,4 +120,6 @@ It worked on this Pi, but the Pi 5 isn't certified for Gen 3 speeds. If the Pi w
 
 ## Credits
 
-[Box64](https://github.com/ptitSeb/box64), [Wine](https://www.winehq.org/) and [Pi-Apps](https://github.com/Botspot/pi-apps) do the heavy lifting. This is an unofficial fan project. Star Trek and Bridge Commander belong to their respective owners, and the screenshots are shown only to document the setup.
+[Box64](https://github.com/ptitSeb/box64), [Wine](https://www.winehq.org/) and [Pi-Apps](https://github.com/Botspot/pi-apps) do the heavy lifting. [Sources](docs/sources.md) credits the people who shared the fixes used here.
+
+This is an unofficial fan project. Star Trek and Bridge Commander belong to their respective owners, and the screenshots are shown only to document the setup.

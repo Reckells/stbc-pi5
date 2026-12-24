@@ -26,10 +26,12 @@ In the [battle screenshot](../images/battle.png), wide flat wedges stretch from 
 
 | Problem | Fix | Status |
 | --- | --- | --- |
-| Startup logos and cutscenes play small in the top-left corner | Wine's `EmulateModeset` setting ([setup step 4](../README.md#4-make-the-videos-fill-the-screen)) | Confirmed on the Pi for the startup logo. Not yet confirmed for campaign cutscenes |
+| Startup logos and cutscenes play small in the top-left corner | Wine's `EmulateModeset` setting ([setup step 4](../README.md#4-make-the-videos-fill-the-screen)) | Confirmed on the Pi for the startup logo and cutscenes |
 | Game fills only part of the screen | The launcher switches the display to 1280x1024 | Confirmed on the Pi |
-| Sound cuts out | The launcher sets `PULSE_LATENCY_MSEC=60` | In the launcher. Result on the Pi not yet recorded |
+| Sound cuts out | The launcher sets `PULSE_LATENCY_MSEC=60` | Confirmed on the Pi |
 | Black screen after Alt+Tab | Don't switch away while playing | Avoided, not fixed |
+
+Others who shared these fixes are credited in [sources](sources.md).
 
 ## Log messages you can ignore
 
