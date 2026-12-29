@@ -34,7 +34,26 @@ It doesn't happen after every loss. In a later test in Episode 8, self-destructi
 
 ### Wide translucent wedges in battle
 
-In the [battle screenshot](../images/battle.png), wide flat wedges stretch from the target across the screen. They may be a drawing error, but that is a guess from one image. It hasn't been compared with the game running on a Windows PC.
+Wide flat wedges sometimes stretch across the screen, as in the [battle screenshot](../images/battle.png). They were seen infrequently. In all seven screenshots, taken on 5 December in Episodes 7 and 8, they spread from a target that is badly damaged or already destroyed (Sensor Post 3 and Hybrid 3), never from the player's ship.
+
+The cause isn't known. The main suspect is the game's Visible Damage feature, which [rebuilds a ship's hull shape](https://github.com/Belorisa/stbc-decomp/blob/main/src/game/VisibleDamageBuilder.cpp) as it takes damage. A few misplaced points in that shape could look like this. The fault could be in the game itself, Box64 or the graphics driver, and nothing links it to the crashes above. It hasn't been compared with the game running on a Windows PC.
+
+Tests on 29 December didn't bring the wedges back:
+
+- Quick Battles, including destroying a Comms Array three times
+- a battle at the supply station in Episode 7, which was lost
+- the hybrid ships in Episode 8
+
+Sensor Post 3 wasn't tested again. The `EmulateModeset` setting was off on 5 December and on for these tests, so it may have made a difference, but that isn't proven.
+
+**Suggested workaround, not tested:** from the main menu, open **Configure** and turn **Visible Damage** off in the graphics settings. Ships then no longer show hull damage. The setting can't be changed during a mission.
+
+If the wedges come back and can be repeated, these two runs help narrow down the cause. The first bypasses the Pi's graphics driver and may be slow. The second makes Box64 more careful:
+
+```bash
+LIBGL_ALWAYS_SOFTWARE=1 ~/bin/stbc-launch.sh
+BOX64_PROFILE=safest BOX64_DYNAREC_X87DOUBLE=1 ~/bin/stbc-launch.sh
+```
 
 ## Fixed or worked around
 
