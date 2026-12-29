@@ -28,6 +28,8 @@ After losing a battle in Episode 7 and reloading the last save, the game crashed
 
 In the [reconstructed code](https://github.com/Belorisa/stbc-decomp/blob/main/src/game/TGSequence.cpp), that address is where a sequence of scripted actions, such as a cutscene or crew dialogue, is told that one of its actions has finished. The sequence's data was already invalid. The log suggests this happened while the game was clearing away the old mission, before it read the save. Why the data was invalid isn't known, and neither is whether the 5 December crash has the same cause.
 
+It doesn't happen after every loss. In a later test in Episode 8, self-destructing and reloading the save a few times in the same session didn't crash.
+
 **Suggested workaround, not proven:** after losing a battle, quit the game, start it again and then load the save.
 
 ### Wide translucent wedges in battle
