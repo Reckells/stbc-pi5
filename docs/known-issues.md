@@ -14,7 +14,7 @@ wine: Unhandled page fault on read access to 0000003C at address 00717106
 
 That address is inside the game's own crash reporter, so this is a second crash that hid the first one. The game's report, `stbc.RPT`, stops just before the first crash's address. The reporter fails at that point when the address isn't in loaded memory, so the game had probably jumped to an invalid address.
 
-The cause isn't proven. The main suspect is a [bug in the original game](https://github.com/Belorisa/stbc-decomp/blob/main/docs/original-bugs.md) where AI scripts keep using a ship after it has been destroyed. One Quick Battle test on 29 December, meant to trigger it, didn't crash.
+The cause isn't proven. The main suspect is a [bug in the original game](https://github.com/Belorisa/stbc-decomp/blob/main/docs/original-bugs.md) where AI scripts keep using a ship after it has been destroyed. Three Quick Battles on 29 December, meant to trigger it, didn't crash even though the player's ship was destroyed each time. That makes this cause less certain, but doesn't rule it out.
 
 If the game crashes, look for `stbc.RPT` next to `stbc.exe`. To record more detail for the next crash, start the game with:
 
