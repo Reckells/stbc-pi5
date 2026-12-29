@@ -1,22 +1,26 @@
 # Known issues
 
-These come from the logs of 10 play sessions between 4 and 24 December 2026, plus screenshots. Eight of the 10 sessions exited normally.
+These come from the logs of 10 play sessions between 4 and 24 December 2026, plus screenshots and later tests. Only one of the 10 sessions crashed.
 
 ## Open
 
-### One crash (4 December)
+### One crash (5 December)
 
-The game closed with code 5 after trying to read invalid memory:
+The game crashed once in the 10 logged sessions, on 5 December at 14:28, in a session started the day before. The Wine log shows this:
 
 ```
 wine: Unhandled page fault on read access to 0000003C at address 00717106
 ```
 
-It happened once in the 10 logged sessions. The cause is unknown.
+That address is inside the game's own crash reporter, so this is a second crash that hid the first one. The game's report, `stbc.RPT`, stops just before the first crash's address. The reporter fails at that point when the address isn't in loaded memory, so the game had probably jumped to an invalid address.
 
-### One unexplained exit (23 December)
+The cause isn't proven. The main suspect is a [bug in the original game](https://github.com/Belorisa/stbc-decomp/blob/main/docs/original-bugs.md) where AI scripts keep using a ship after it has been destroyed. One Quick Battle test on 29 December, meant to trigger it, didn't crash.
 
-The game closed with code 96. The log shows no crash, and the cause is unknown.
+If the game crashes, look for `stbc.RPT` next to `stbc.exe`. To record more detail for the next crash, start the game with:
+
+```bash
+WINEDEBUG=+seh ~/bin/stbc-launch.sh
+```
 
 ### Wide translucent wedges in battle
 
@@ -32,6 +36,10 @@ In the [battle screenshot](../images/battle.png), wide flat wedges stretch from 
 | Black screen after Alt+Tab, seen once on 2 December | Probably the same `EmulateModeset` setting, though the launcher was also added after the black screen was seen | No longer happens. On 24 December the picture came back after switching away once each from the startup videos, the main menu and the game itself |
 
 The fixes are credited in [sources](sources.md).
+
+## Exit codes other than 0
+
+An exit code other than 0 doesn't mean the game crashed. When it quits normally, the game returns a leftover number from its last window message. One session on 23 December ended with code 96, and its log shows a normal shutdown. For a real crash, look for `page fault` in the log.
 
 ## Log messages you can ignore
 
