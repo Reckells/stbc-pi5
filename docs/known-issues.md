@@ -6,7 +6,7 @@ These come from the logs of 10 play sessions between 4 and 24 December 2026, plu
 
 ### One crash (5 December)
 
-The game crashed once in the 10 logged sessions, on 5 December at 14:28, in a session started the day before. The Wine log shows this:
+The game crashed once in the 10 logged sessions. The game's own report dates it to 5 December at 14:28. The Wine log shows this:
 
 ```
 wine: Unhandled page fault on read access to 0000003C at address 00717106
