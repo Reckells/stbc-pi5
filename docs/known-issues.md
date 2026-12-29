@@ -22,6 +22,14 @@ If the game crashes, look for `stbc.RPT` next to `stbc.exe`. To record more deta
 WINEDEBUG=+seh ~/bin/stbc-launch.sh
 ```
 
+### Crash when loading a save after losing a battle (29 December)
+
+After losing a battle in Episode 7 and reloading the last save, the game crashed. Two earlier loads in the same session had worked. The game's report gives the address `00700B05`.
+
+In the [reconstructed code](https://github.com/Belorisa/stbc-decomp/blob/main/src/game/TGSequence.cpp), that address is where a sequence of scripted actions, such as a cutscene or crew dialogue, is told that one of its actions has finished. The sequence's data was already invalid. The log suggests this happened while the game was clearing away the old mission, before it read the save. Why the data was invalid isn't known, and neither is whether the 5 December crash has the same cause.
+
+**Suggested workaround, not proven:** after losing a battle, quit the game, start it again and then load the save.
+
 ### Wide translucent wedges in battle
 
 In the [battle screenshot](../images/battle.png), wide flat wedges stretch from the target across the screen. They may be a drawing error, but that is a guess from one image. It hasn't been compared with the game running on a Windows PC.
