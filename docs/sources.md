@@ -31,6 +31,12 @@ The people and projects behind the fixes used here. Pages were checked on 24 Dec
 - [Raspberry Pi documentation on PCIe](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/pcie.adoc), which gives the warning that the Pi 5 isn't certified for Gen 3.0 speeds.
 - [Forcing PCI Express Gen 3.0 speeds on the Pi 5](https://www.jeffgeerling.com/blog/2023/forcing-pci-express-gen-30-speeds-on-pi-5/), Jeff Geerling, 11 October 2023.
 
+## Remastered mod
+
+- [Bridge Commander: Remastered](https://www.gamefront.com/games/bridge-commander/file/bridge-commander-remastered), VonFrank. The mod itself, with the author's installation advice and known issues. Checked on 30 December 2026.
+- [Wine source code, `wined3d_main.c`](https://github.com/wine-mirror/wine/blob/wine-11.4/dlls/wined3d/wined3d_main.c), the Wine developers. This is where Wine reads the `VideoMemorySize` setting used for the stutter fix. Checked on 30 December 2026.
+- [STBC-Reverse-Engineering](https://github.com/SandboxServers/STBC-Reverse-Engineering), SandboxServers. Its copy of the original game's scripts showed that manual speed changes cancel tactical orders.
+
 ## Crash and exit code research
 
 - [stbc-decomp](https://github.com/Belorisa/stbc-decomp), Belorisa. A reconstruction of the game's code from the same `stbc.exe`, with a list of the original game's bugs. Checked on 29 December 2026.

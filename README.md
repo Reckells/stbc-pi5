@@ -17,7 +17,7 @@ This repository holds the setup steps, a one-click launcher and the problems fou
 | Graphics driver | Mesa 26.2.7 |
 | Box64 | 0.4.5 |
 | Wine | 11.4 |
-| Game | GOG offline installer, unmodded |
+| Game | GOG offline installer, unmodded for the campaign |
 | Input | Keyboard and mouse |
 
 Versions were recorded on 2 December 2026. The campaign was finished on 24 December 2026.
@@ -122,6 +122,10 @@ In the game, open **Configure** and set the resolution to **1280x1024** and **Co
 
 [`scripts/pi5-sysinfo.sh`](scripts/pi5-sysinfo.sh) writes a report on the Pi's hardware, drivers, Box64 and Wine to your home folder. It changes nothing and doesn't need `sudo`. **Read the report before posting it anywhere:** it includes your username, hostname, IP address and Wi-Fi name.
 
+## Optional: the Remastered mod
+
+The Bridge Commander: Remastered mod also runs on the Pi 5, as a second copy that leaves your original game alone. The [Remastered guide](docs/remastered.md) has a setup script, fixes for heavy stutter and for zooming cancelling the Destroy order, and what's known about widescreen.
+
 ## Optional: faster NVMe
 
 The Pi 5 runs NVMe drives at PCIe Gen 2 by default. Adding this line under `[all]` at the end of `/boot/firmware/config.txt` and rebooting switches to Gen 3:
@@ -140,4 +144,4 @@ This is an unofficial fan project. Star Trek and Bridge Commander belong to thei
 
 ## License
 
-The launcher, scripts and write-up are available under the [MIT License](LICENSE). It doesn't cover Bridge Commander, the Star Trek name and trademarks, or the screenshots of the game.
+The launcher, scripts and write-up are available under the [MIT License](LICENSE). It doesn't cover Bridge Commander, the Remastered mod, the Star Trek name and trademarks, or the screenshots of the game.

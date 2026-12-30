@@ -1,5 +1,7 @@
 # Known issues
 
+This page covers the original game. For the Remastered mod, see the [Remastered guide](remastered.md).
+
 These come from the logs of 10 play sessions between 4 and 24 December 2026, plus screenshots and later tests. Only one of the 10 sessions crashed.
 
 ## Open
