@@ -93,7 +93,7 @@ With Wine 11.4, the in-game cursor can keep jumping backwards as you move the mo
 WINEPREFIX=~/.wine-stbc wine reg add 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v GrabPointer /d N /f
 ```
 
-It only affects Bridge Commander. Dragging with a button held down and Alt+Tab haven't been specifically checked with it on. If the mouse misbehaves, undo it:
+It only affects Bridge Commander. There is one [minor cosmetic issue](docs/known-issues.md#wrong-cursor-picture-during-alttab) with the cursor picture during Alt+Tab. If the mouse misbehaves, undo the setting:
 
 ```bash
 WINEPREFIX=~/.wine-stbc wine reg delete 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v GrabPointer /f
