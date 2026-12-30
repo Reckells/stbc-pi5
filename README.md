@@ -101,7 +101,7 @@ WINEPREFIX=~/.wine-stbc wine reg delete 'HKCU\Software\Wine\AppDefaults\stbc.exe
 
 ### 6. Set the in-game graphics
 
-In the game, open **Configure** and set the resolution to **1280x1024** and **Color depth** to **HIGH**. 1280x1024 is the highest resolution used here. Widescreen would need a community patch, which hasn't been tried.
+In the game, open **Configure** and set the resolution to **1280x1024** and **Color depth** to **HIGH**. 1280x1024 is the highest resolution used here. Widescreen hasn't been tried with the original game, but it works with the [Remastered mod](docs/remastered.md#optional-widescreen-at-1920x1080).
 
 ## What the launcher does
 
@@ -124,7 +124,7 @@ In the game, open **Configure** and set the resolution to **1280x1024** and **Co
 
 ## Optional: the Remastered mod
 
-The Bridge Commander: Remastered mod also runs on the Pi 5, as a second copy that leaves your original game alone. The [Remastered guide](docs/remastered.md) has a setup script, fixes for heavy stutter and for zooming cancelling the Destroy order, and what's known about widescreen.
+The Bridge Commander: Remastered mod also runs on the Pi 5, as a second copy that leaves your original game alone. The [Remastered guide](docs/remastered.md) has a setup script, fixes for heavy stutter and for zooming cancelling the Destroy order, and a script for widescreen at 1920x1080.
 
 ## Optional: faster NVMe
 

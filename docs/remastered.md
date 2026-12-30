@@ -1,6 +1,6 @@
 # Bridge Commander: Remastered on the Pi 5
 
-[Bridge Commander: Remastered](https://www.gamefront.com/games/bridge-commander/file/bridge-commander-remastered) by VonFrank is a mod with new ships, textures, sounds and scripts. Version 1.2 runs on the Pi 5 at 1280x1024, and a one-on-one battle was smooth enough to play with every graphics setting on HIGH.
+[Bridge Commander: Remastered](https://www.gamefront.com/games/bridge-commander/file/bridge-commander-remastered) by VonFrank is a mod with new ships, textures, sounds and scripts. Version 1.2 runs on the Pi 5 with every graphics setting on HIGH. A one-on-one battle was smooth enough to play at 1280x1024. [Widescreen at 1920x1080](#optional-widescreen-at-1920x1080) also works, but battles are choppier.
 
 It's set up as a second copy of the game, so your original game and saves aren't changed. This repository doesn't include any of the mod's files.
 
@@ -23,12 +23,14 @@ If the script can't tell which zip is the mod, add the zip's path to the end of 
 
 - copies `~/.wine-stbc` to `~/.wine-stbc-remastered` and only changes the copy
 - replaces the copy's `data`, `scripts` and `sfx` folders with the mod's
-- keeps your screen settings and starts with no saves
+- keeps your screen settings, so it starts at 1280x1024, and starts with no saves
 - lets the game use up to 4 GB of memory, which the mod's author recommends
 - applies the stutter and zoom key fixes below
 - adds a launcher and a menu entry
 
 **What has been tested:** an earlier version of this script set up the copy that runs on the Pi. The two fixes were then applied there by hand and confirmed. Since they were added to the script, it has only been tested with stand-in files.
+
+The widescreen and faster menus scripts below are separate and optional. Both have run on the Pi.
 
 To remove the mod, delete the copy, its launcher and its menu entry. This also deletes any saves made in the Remastered copy:
 
@@ -81,11 +83,51 @@ The mouse wheel changes speed in both versions of the game, so it still cancels 
 
 `--undo` brings back the mod's own key settings, including the speed change on `=` and `-`.
 
-## Widescreen doesn't work yet
+## Optional: widescreen at 1920x1080
 
-At 1920x1080 the game closed after about 7 seconds, before drawing anything. The game's crash report points to its video player, Bink (`binkw32.dll`). A startup or menu video that doesn't work at that size is the main suspect, but the cause isn't known.
+Close the game and run:
 
-Stay at 1280x1024 for now. Work on this is paused.
+```bash
+python3 remastered/widescreen.py
+```
+
+In testing, the mouse worked and nothing looked stretched. The original game stays at 1280x1024.
+
+- **Don't change the resolution in Configure.** The game's own list doesn't normally include 1920x1080, so you'd lose widescreen. If that happens, run the script again.
+- **Choppy videos:** the start videos looked a little choppy. The script uses the mod's smaller videos, which appear to have about half as many frames as the large ones.
+
+To go back to 1280x1024, run it again with `--undo`.
+
+**Why it needs a script:** at 1920x1080 the mod picks its large 1440x1080 videos, but the game always plays full-screen videos on a 640x480 screen. The video doesn't fit, and the game closes at startup with a crash in `binkw32.dll`. [`widescreen.py`](../remastered/widescreen.py) makes the mod's scripts use its 480-line videos instead, and changes the resolution in the game's settings and the launcher. If it prints a line starting with `NOTE`, it found a video choice it doesn't recognize, and the game may close when that video plays.
+
+## Optional: faster bridge and setup screens
+
+Before drawing each frame, the game waits for the graphics chip by locking the finished picture. Under Wine, that copies the whole picture back to memory every time. [`skip-wait.py`](../remastered/skip-wait.py) makes the game skip that step. Close the game and run:
+
+```bash
+python3 remastered/skip-wait.py
+```
+
+It changes two bytes in the Remastered copy's `stbc.exe`, and only if the code there looks as expected. It keeps a backup, and `--undo` restores it. Nothing looked wrong with it on.
+
+Typical frame rates at 1920x1080 with everything on HIGH:
+
+| Scene | Before | After |
+| --- | --- | --- |
+| Bridge and Quick Battle setup screens | 19 to 20 fps | 33 fps |
+| Main menu | 20 fps | 20 fps |
+| Battle, one Prometheus against one Kessok Heavy | 15 fps | 15 fps |
+
+## Still open: battle speed
+
+The same battle ran at about 19 fps at 1280x1024 and about 15 fps at 1920x1080, which was playable but noticeably choppy. These are single battles, so treat the difference as rough. The processor is the limit, as the graphics chip was only about 25% busy. What slows the battles down isn't known yet, and work on it is paused.
+
+For more speed at 1280x1024, use the MED settings described under the stutter fix. They haven't been measured in widescreen.
+
+Two things were tried and aren't recommended:
+
+- **Box64's fastest profile (`BOX64_PROFILE=fastest`):** battles were no faster. Bridge textures glitched, a crew member was stretched, and sound was wrong or missing.
+- **[DXVK-Sarek](https://github.com/pythonlover02/DXVK-Sarek) in place of Wine's graphics:** the game started, but a black box covered the top left of the screen, so no battle was measured.
 
 ## Limits reported by others
 

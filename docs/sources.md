@@ -36,6 +36,7 @@ The people and projects behind the fixes used here. Pages were checked on 24 Dec
 - [Bridge Commander: Remastered](https://www.gamefront.com/games/bridge-commander/file/bridge-commander-remastered), VonFrank. The mod itself, with the author's installation advice and known issues. Checked on 30 December 2026.
 - [Wine source code, `wined3d_main.c`](https://github.com/wine-mirror/wine/blob/wine-11.4/dlls/wined3d/wined3d_main.c), the Wine developers. This is where Wine reads the `VideoMemorySize` setting used for the stutter fix. Checked on 30 December 2026.
 - [STBC-Reverse-Engineering](https://github.com/SandboxServers/STBC-Reverse-Engineering), SandboxServers. Its copy of the original game's scripts showed that manual speed changes cancel tactical orders.
+- [stbc-decomp](https://github.com/Belorisa/stbc-decomp), Belorisa. A reconstruction of the game's code, used to study how the game plays videos and draws each frame.
 
 ## Crash and exit code research
 
