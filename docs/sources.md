@@ -11,6 +11,11 @@ The people and projects behind the fixes used here. Pages were checked on 24 Dec
 
 - [Wine source code, `sysparams.c`](https://github.com/wine-mirror/wine/blob/wine-11.4/dlls/win32u/sysparams.c), the Wine developers. This is where Wine reads the setting, including the per-game version used here.
 
+## Cursor rubber-banding: `GrabPointer`
+
+- [Wine source code, `sysparams.c`](https://github.com/wine-mirror/wine/blob/wine-11.4/dlls/win32u/sysparams.c) and [`input.c`](https://github.com/wine-mirror/wine/blob/wine-11.4/dlls/win32u/input.c), the Wine developers. These are where Wine reads the setting and skips capturing the mouse. Checked on 30 December 2026.
+- [Wine bug 27267, "Star Trek Bridge Commander: Mouse is erratic since wine 1.3.20"](https://www.winehq.org/pipermail/wine-bugs/2011-May/277872.html), May 2011. An earlier report of mouse trouble in the same game, though not necessarily the same fault. Checked on 30 December 2026.
+
 ## Filling the screen: switching the display to 1280x1024
 
 - [BridgeLaunch](https://github.com/SophiaDetavex/BridgeLaunch), SophiaDetavex. A Windows script for Bridge Commander that changes the desktop resolution, runs the game, then changes it back.

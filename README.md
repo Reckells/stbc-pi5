@@ -85,7 +85,21 @@ To undo it:
 WINEPREFIX=~/.wine-stbc wine reg delete 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v EmulateModeset /f
 ```
 
-### 5. Set the in-game graphics
+### 5. Stop the cursor rubber-banding
+
+With Wine 11.4, the in-game cursor can keep jumping backwards as you move the mouse. It starts at the first click, when Wine captures the mouse for the full-screen game. This setting stops Wine capturing it. Close the game and run it once:
+
+```bash
+WINEPREFIX=~/.wine-stbc wine reg add 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v GrabPointer /d N /f
+```
+
+It only affects Bridge Commander. Dragging with a button held down and Alt+Tab haven't been specifically checked with it on. If the mouse misbehaves, undo it:
+
+```bash
+WINEPREFIX=~/.wine-stbc wine reg delete 'HKCU\Software\Wine\AppDefaults\stbc.exe\X11 Driver' /v GrabPointer /f
+```
+
+### 6. Set the in-game graphics
 
 In the game, open **Configure** and set the resolution to **1280x1024** and **Color depth** to **HIGH**. 1280x1024 is the highest resolution used here. Widescreen would need a community patch, which hasn't been tried.
 

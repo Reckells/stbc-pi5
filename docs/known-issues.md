@@ -63,8 +63,20 @@ BOX64_PROFILE=safest BOX64_DYNAREC_X87DOUBLE=1 ~/bin/stbc-launch.sh
 | Game fills only part of the screen | The launcher switches the display to 1280x1024 | Confirmed on the Pi |
 | Sound cuts out | The launcher sets `PULSE_LATENCY_MSEC=60` | Confirmed on the Pi |
 | Black screen after Alt+Tab, seen once on 2 December | Probably the same `EmulateModeset` setting, though the launcher was also added after the black screen was seen | No longer happens. On 24 December the picture came back after switching away once each from the startup videos, the main menu and the game itself |
+| Cursor rubber-bands, or jumps backwards, as the mouse moves | Wine's `GrabPointer` setting, turned off ([setup step 5](../README.md#5-stop-the-cursor-rubber-banding)) | Reported fixed on the Pi on 30 December. Dragging with a button held down and Alt+Tab not specifically checked |
 
 The fixes are credited in [sources](sources.md).
+
+### Why the cursor rubber-banded
+
+A log from the Pi with Wine 11.4, recorded before the fix, shows Wine sending the game false backward steps once it had captured the mouse at the first click:
+
+| Left and right movement | Frames where the cursor went the wrong way |
+| --- | --- |
+| Before the first click | 1 of 213 |
+| After the first click | 453 of 1,797 (about 25%) |
+
+No second log was recorded with the fix on.
 
 ## Exit codes other than 0
 
