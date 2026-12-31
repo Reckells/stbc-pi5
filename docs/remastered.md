@@ -115,10 +115,11 @@ Typical frame rates at 1920x1080 with everything on HIGH, as each one was added:
 | Scene | Before | `skip-wait.py` | `skip-wait-battle.py` | `fast-buffers.py` |
 | --- | --- | --- | --- | --- |
 | Battle, one Prometheus against one Kessok Heavy | 15 fps | 15 fps | 21 to 22 fps | 30 to 31 fps |
+| Battle, four ships | not measured | not measured | 18 to 25 fps | 29 to 31 fps |
 | Bridge and Quick Battle setup screens | 19 to 20 fps | 33 fps | 33 fps | 36 fps |
 | Main menu | 20 fps | 20 fps | not noted | 21 fps |
 
-Each battle figure comes from a single battle, so treat them as approximate. Nothing looked or felt wrong with all three on. They haven't been measured at 1280x1024.
+Each battle figure comes from a single battle, so treat them as approximate. With all three on, the four-ship battle ranged from about 26 to 33 fps and didn't feel choppy, and nothing looked or felt wrong in the one-on-one battle. Battles with more than four ships haven't been tried, and none of this has been measured at 1280x1024.
 
 Each script has `--undo`, which turns off that fix and leaves the others alone.
 
@@ -144,6 +145,13 @@ It saves a changed copy of one Wine file in `~/.local/share/stbc-remastered` and
 - **[DXVK-Sarek](https://github.com/pythonlover02/DXVK-Sarek) in place of Wine's graphics:** the game started, but a black box covered the top left of the screen, so no battle was measured.
 - **Wine's Vulkan mode:** the main menu's buttons were missing, so no battle was measured.
 - **Wine's HLSL mode (`ffp_hlsl`):** battles were no faster, and memory use climbed from about 1 GB to 3.6 GB.
+- **Turning off the wait for the screen refresh (`vblank_mode=0`):** the opening screens went from 58 to about 153 fps, but the four-ship battle stayed at about 28 to 31 fps.
+
+### Still being looked at
+
+With all three fixes on, battles with two ships and with four ships both run at about 30 fps. A recording of the four-ship battle showed that about half of the work in Wine's drawing thread is copying large pictures. The Pi's graphics driver does that copying on the processor instead of the graphics chip.
+
+Hiding one graphics feature from Wine, `GL_ARB_copy_image`, may move those copies to the graphics chip. This hasn't been tested on the Pi yet, so it isn't a fix.
 
 ## Limits reported by others
 
