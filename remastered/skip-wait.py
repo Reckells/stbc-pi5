@@ -2,7 +2,7 @@
 """Stop Bridge Commander: Remastered copying the whole picture back every frame.
 
 Usage: python3 skip-wait.py          switch it off
-       python3 skip-wait.py --undo   put the original stbc.exe back
+       python3 skip-wait.py --undo   switch it back on
 
 Before drawing each frame the game locks its finished picture, only to wait for
 the graphics card, and unlocks it without using it. Under Wine that lock copies
@@ -91,18 +91,23 @@ def main():
             return
         if not backup.exists():
             stop(f"the backup {backup.name} is missing.")
-        shutil.copy2(backup, exe)
-        print("Undone. stbc.exe is back to how it was.")
-        return
-    if changed:
+        # Put back only these two bytes, so that skip-wait-battle.py stays as it is
+        old = backup.read_bytes()[start + at:start + at + 2]
+    else:
+        old = None
+    if changed and not args:
         print("Already done. Nothing needed changing.")
         return
-    shutil.copy2(exe, backup)
-    data[start + at:start + at + 2] = b"\x90\xe9"
+    if not args:
+        shutil.copy2(exe, backup)
+    data[start + at:start + at + 2] = old or b"\x90\xe9"
     new = exe.with_name(exe.name + ".new")
     new.write_bytes(data)
     shutil.copymode(exe, new)
     os.replace(new, exe)
+    if args:
+        print("Undone. This step is back on.")
+        return
     print(f"Done (changed 2 bytes at {START + at:#x}). Undo with --undo.")
 
 

@@ -124,7 +124,7 @@ In the game, open **Configure** and set the resolution to **1280x1024** and **Co
 
 ## Optional: the Remastered mod
 
-The Bridge Commander: Remastered mod also runs on the Pi 5, as a second copy that leaves your original game alone. The [Remastered guide](docs/remastered.md) has a setup script, fixes for heavy stutter and for zooming cancelling the Destroy order, and a script for widescreen at 1920x1080.
+The Bridge Commander: Remastered mod also runs on the Pi 5, as a second copy that leaves your original game alone. The [Remastered guide](docs/remastered.md) has a setup script, fixes for heavy stutter and for zooming cancelling the Destroy order, and scripts for widescreen at 1920x1080 and faster battles.
 
 ## Optional: faster NVMe
 
