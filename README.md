@@ -41,9 +41,12 @@ It uses the GOG offline installer and the mod's zip from your `Downloads` folder
 
 `python3 ~/stbc-pi5/install.py --help` lists the options, such as `--1280x1024` and `--wheel-speed`. With `--start-over` it builds a new copy and moves the old one aside.
 
-**What has been tested:** on 31 December 2026 it ran from start to finish on this Pi with the real installer and mod, using the Box64 and Wine already there. The game it built opened at 1920x1080 with the graphics on HIGH, the mouse wheel zoomed without cancelling the Destroy order, and a battle with eight ships felt smooth. The step that installs Box64, Wine and the kernel has only been tested with stand-ins.
+**What has been tested:** on 31 December 2026 the games, Wine and Box64 were removed from this Pi with `uninstall.py` and set up again with this script. The game opened at 1920x1080 with the graphics on HIGH, the mouse wheel zoomed without cancelling the Destroy order, and a battle with eight ships felt smooth. Two parts aren't proven yet:
 
-To remove it all again, run `python3 ~/stbc-pi5/uninstall.py`. It shows what it found and asks before removing the game, Wine and Box64, and the kernel setting. It keeps your `Downloads` folder and an original game in `~/.wine-stbc`. It has only been tested with stand-ins too.
+- **The Wine download.** Box64 installed through the script, but the connection was too slow for Wine's 454 MB download, so Wine was put back from a saved copy. If the download stops partway, run the script again. Pi-Apps starts that download from the beginning.
+- **The kernel step.** It has only been tested with stand-ins.
+
+To remove it all again, run `python3 ~/stbc-pi5/uninstall.py`. It shows what it found and asks before removing the game, Wine and Box64, and the kernel setting. It keeps your `Downloads` folder and an original game in `~/.wine-stbc`.
 
 To set up the original game, or to do each step yourself, use the steps below.
 
