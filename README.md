@@ -41,7 +41,7 @@ It uses the GOG offline installer and the mod's zip from your `Downloads` folder
 
 `python3 ~/stbc-pi5/install.py --help` lists the options, such as `--1280x1024` and `--wheel-speed`. With `--start-over` it builds a new copy and moves the old one aside.
 
-**What has been tested:** on 31 December 2026 it ran from start to finish on this Pi with the real installer and mod, using the Box64 and Wine already there. The step that installs Box64, Wine and the kernel hasn't been tested.
+**What has been tested:** on 31 December 2026 it ran from start to finish on this Pi with the real installer and mod, using the Box64 and Wine already there. The game it built opened at 1920x1080 with the graphics on HIGH, the mouse wheel zoomed without cancelling the Destroy order, and a battle with eight ships felt smooth. The step that installs Box64, Wine and the kernel hasn't been tested.
 
 To set up the original game, or to do each step yourself, use the steps below.
 
