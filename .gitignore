@@ -5,3 +5,4 @@ pi5-sysinfo-*.txt
 # Game files are not ours to share
 *.exe
 *.bin
+__pycache__/
