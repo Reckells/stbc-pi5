@@ -1,6 +1,6 @@
 # Bridge Commander: Remastered on the Pi 5
 
-[Bridge Commander: Remastered](https://www.gamefront.com/games/bridge-commander/file/bridge-commander-remastered) by VonFrank is a mod with new ships, textures, sounds and scripts. Version 1.2 runs on the Pi 5 with every graphics setting on HIGH. It also works in [widescreen at 1920x1080](#optional-widescreen-at-1920x1080), where the [speed fixes](#optional-speed-fixes) took a one-on-one battle from about 15 to about 30 frames per second.
+[Bridge Commander: Remastered](https://www.gamefront.com/games/bridge-commander/file/bridge-commander-remastered) by VonFrank is a mod with new ships, textures, sounds and scripts. Version 1.2 runs on the Pi 5 with every graphics setting on HIGH. It also works in [widescreen at 1920x1080](#optional-widescreen-at-1920x1080), where the [speed fixes](#optional-speed-fixes) brought a four-ship battle up to about 60 frames per second, the game's own limit.
 
 It's set up as a second copy of the game, so your original game and saves aren't changed. This repository doesn't include any of the mod's files.
 
@@ -112,14 +112,14 @@ python3 remastered/fast-buffers.py
 
 Typical frame rates at 1920x1080 with everything on HIGH, as each one was added:
 
-| Scene | Before | `skip-wait.py` | `skip-wait-battle.py` | `fast-buffers.py` |
-| --- | --- | --- | --- | --- |
-| Battle, one Prometheus against one Kessok Heavy | 15 fps | 15 fps | 21 to 22 fps | 30 to 31 fps |
-| Battle, four ships | not measured | not measured | 18 to 25 fps | 29 to 31 fps |
-| Bridge and Quick Battle setup screens | 19 to 20 fps | 33 fps | 33 fps | 36 fps |
-| Main menu | 20 fps | 20 fps | not noted | 21 fps |
+| Scene | Before | `skip-wait.py` | `skip-wait-battle.py` | `fast-buffers.py`, part 1 only | `fast-buffers.py`, both parts |
+| --- | --- | --- | --- | --- | --- |
+| Battle, one Prometheus against one Kessok Heavy | 15 fps | 15 fps | 21 to 22 fps | 30 to 31 fps | not measured |
+| Battle, four ships | not measured | not measured | 18 to 25 fps | 29 to 31 fps | 60 fps |
+| Bridge and Quick Battle setup screens | 19 to 20 fps | 33 fps | 33 fps | 36 fps | 60 fps |
+| Main menu | 20 fps | 20 fps | not noted | 21 fps | 32 fps |
 
-Each battle figure comes from a single battle, so treat them as approximate. With all three on, the four-ship battle ranged from about 26 to 33 fps and didn't feel choppy, and nothing looked or felt wrong in the one-on-one battle. Battles with more than four ships haven't been tried, and none of this has been measured at 1280x1024.
+The game limits itself to 60 fps. Each battle figure comes from a single battle, so treat them as approximate. With everything on, the four-ship battle never dropped below 56 fps in any one second, and everything looked fine. Battles with more than four ships haven't been tried, and none of this has been measured at 1280x1024.
 
 Each script has `--undo`, which turns off that fix and leaves the others alone.
 
@@ -129,14 +129,18 @@ Before drawing, the game waits for the graphics chip by locking its picture, the
 
 Each changes two bytes in the Remastered copy's `stbc.exe`, and only if the code there looks as expected. Both save a backup first.
 
-### Keeping a graphics feature on
+### Faster drawing in Wine
 
-Wine 11.4 turns off a graphics feature, `GL_ARB_buffer_storage`, for 32-bit games like this one. Without it, the game spent about half of its main working time in battle waiting for Wine's drawing to catch up. [`fast-buffers.py`](../remastered/fast-buffers.py) keeps the feature on for the Remastered copy only.
+[`fast-buffers.py`](../remastered/fast-buffers.py) changes two things, for the Remastered copy only:
 
-It saves a changed copy of one Wine file in `~/.local/share/stbc-remastered` and adds a few lines to the Remastered launcher, so that only this game sees the copy. Wine itself and the original game aren't changed, and it doesn't need `sudo`.
+1. **It keeps a graphics feature on.** Wine 11.4 turns off `GL_ARB_buffer_storage` for 32-bit games like this one. Without it, the game spent about half of its main working time in battle waiting for Wine's drawing to catch up.
+2. **It hides a slow one.** Wine uses `GL_ARB_copy_image` to copy large pictures while drawing. The Pi's graphics driver (Mesa 26.2.8 here) does those copies on the processor, which took up about half of the drawing work in battle. With the feature hidden, Wine uses the graphics chip instead.
 
+The script saves a changed copy of one Wine file in `~/.local/share/stbc-remastered` and adds a few lines to the Remastered launcher. Wine itself, the graphics driver and the original game aren't changed, and it doesn't need `sudo`.
+
+- **If you used the first version of this script,** which had only part 1, run the new one. You don't need to undo the old one first.
 - **It only works with the Wine 11.4 build from Pi-Apps tested here.** With any other version, it stops without changing anything.
-- **If Wine is updated later,** the game starts the normal way, at the old speed.
+- **If Wine is updated later,** the game still starts, but without part 1, so it may be slower.
 - **To check that it's on,** start Remastered from the menu, get to the main menu, quit, and run `python3 remastered/fast-buffers.py --check`.
 
 ### Tried and not recommended
@@ -145,13 +149,7 @@ It saves a changed copy of one Wine file in `~/.local/share/stbc-remastered` and
 - **[DXVK-Sarek](https://github.com/pythonlover02/DXVK-Sarek) in place of Wine's graphics:** the game started, but a black box covered the top left of the screen, so no battle was measured.
 - **Wine's Vulkan mode:** the main menu's buttons were missing, so no battle was measured.
 - **Wine's HLSL mode (`ffp_hlsl`):** battles were no faster, and memory use climbed from about 1 GB to 3.6 GB.
-- **Turning off the wait for the screen refresh (`vblank_mode=0`):** the opening screens went from 58 to about 153 fps, but the four-ship battle stayed at about 28 to 31 fps.
-
-### Still being looked at
-
-With all three fixes on, battles with two ships and with four ships both run at about 30 fps. A recording of the four-ship battle showed that about half of the work in Wine's drawing thread is copying large pictures. The Pi's graphics driver does that copying on the processor instead of the graphics chip.
-
-Hiding one graphics feature from Wine, `GL_ARB_copy_image`, may move those copies to the graphics chip. This hasn't been tested on the Pi yet, so it isn't a fix.
+- **Turning off the wait for the screen refresh (`vblank_mode=0`):** the opening screens went from 58 to about 153 fps, but the four-ship battle stayed at about 28 to 31 fps. This was tried before part 2 of `fast-buffers.py` was added.
 
 ## Limits reported by others
 
