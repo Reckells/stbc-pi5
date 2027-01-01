@@ -22,6 +22,29 @@ This repository holds the setup steps, a one-click launcher and the problems fou
 
 Versions were recorded on 2 December 2026. The campaign was finished on 24 December 2026.
 
+## Quick setup: Remastered only
+
+This sets up the [Remastered mod](docs/remastered.md) with every fix on this page and in its guide, as the only copy of the game. Open a terminal on the Pi's desktop and run:
+
+```bash
+git clone https://github.com/Reckells/stbc-pi5 ~/stbc-pi5
+python3 ~/stbc-pi5/install.py
+```
+
+It uses the GOG offline installer and the mod's zip from your `Downloads` folder. If one is missing, it opens the page to get it from, waits for the download to finish and carries on. It can't download them without you, because GOG needs your sign-in. After that it works by itself:
+
+- installs Box64 and Wine through Pi-Apps if they're missing, after asking. If the Pi needs the 4K page size kernel, it sets that first and asks you to reboot and run it again.
+- installs the game and the mod in `~/.wine-stbc-remastered`
+- applies the video, cursor, stutter, zoom key, widescreen and speed fixes
+- sets the graphics to HIGH and makes the mouse wheel zoom
+- adds **Bridge Commander Remastered** to **Menu > Games**
+
+`python3 ~/stbc-pi5/install.py --help` lists the options, such as `--1280x1024` and `--wheel-speed`. With `--start-over` it builds a new copy and moves the old one aside.
+
+**What has been tested:** the whole script ran on a PC with the same Wine 11.4, a stand-in game installer and a small stand-in mod. It hasn't been run on a Pi with the real files yet, and the Box64, Wine and kernel step hasn't been tested at all.
+
+To set up the original game, or to do each step yourself, use the steps below.
+
 ## Setup
 
 ### 1. Install Box64 and Wine
@@ -132,6 +155,16 @@ In the game, open **Configure** and set the resolution to **1280x1024** and **Co
 ## Optional: the Remastered mod
 
 The Bridge Commander: Remastered mod also runs on the Pi 5, as a second copy that leaves your original game alone. The [Remastered guide](docs/remastered.md) has a setup script, fixes for heavy stutter and for zooming cancelling the Destroy order, and scripts for widescreen at 1920x1080 and faster battles.
+
+## Optional: move the original game to a USB drive
+
+If you only play Remastered, this packs the original game and its saves into one file on a USB drive, next to whatever is already there:
+
+```bash
+python3 ~/stbc-pi5/archive-original.py
+```
+
+It checks every stored file against the original, then asks before deleting the game from the Pi. It also prints the command that brings it back. Remastered doesn't need the original game once it's set up. This has only been tested with stand-in files.
 
 ## Optional: faster NVMe
 

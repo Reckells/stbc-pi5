@@ -6,6 +6,8 @@ It's set up as a second copy of the game, so your original game and saves aren't
 
 ## Setup
 
+[`install.py`](../README.md#quick-setup-remastered-only) does everything on this page with one command and doesn't need the original game. The steps below add the mod as a second copy, next to an original game that's already set up.
+
 Do the [main setup](../README.md#setup) first, including the video and cursor settings. The second copy picks them up.
 
 1. Download the mod (1.78 GB) from the page above and leave it zipped in `~/Downloads`.

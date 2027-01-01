@@ -38,9 +38,9 @@ def child(folder, name):
     return folder / name
 
 
-def find_zip():
-    if len(sys.argv) > 1:
-        z = Path(sys.argv[1]).expanduser()
+def find_zip(given=None):
+    if given:
+        z = Path(given).expanduser()
     else:
         found = [p for p in (HOME / "Downloads").glob("*")
                  if p.suffix.lower() == ".zip" and "remaster" in p.name.lower()]
@@ -111,6 +111,61 @@ def fix_zoom_keys(game):
     return True
 
 
+def add_mod(zf, files, game):
+    """Replace the game's data, scripts and sfx with the mod's. Return the files kept as they were."""
+    for name in REPLACED:
+        old = child(game, name)
+        if old.is_dir():
+            shutil.rmtree(old)
+
+    print(f"Adding the mod ({len(files)} files)...")
+    skipped, cache = [], {}
+    for info, parts in files:
+        folder = game
+        for n, part in enumerate(parts[:-1]):
+            key = tuple(x.lower() for x in parts[:n + 1])
+            if key not in cache:
+                cache[key] = child(folder, part)
+                cache[key].mkdir(exist_ok=True)
+            folder = cache[key]
+        target = folder / parts[-1]
+        if len(parts) == 1:
+            target = child(game, parts[-1])
+            # Keep the working screen settings, and the known stbc.exe and DLLs
+            if target.exists() and target.suffix.lower() in (".cfg", ".exe", ".dll"):
+                skipped.append(parts[-1])
+                target = target.with_name(target.name + ".from-mod")
+        with zf.open(info) as a, open(target, "wb") as b:
+            shutil.copyfileobj(a, b, 1 << 20)
+    return skipped
+
+
+def write_launcher():
+    LAUNCHER.write_text(
+        "#!/usr/bin/env bash\n"
+        "# Starts the Remastered copy using the normal Bridge Commander launcher\n"
+        'export WINEPREFIX="$HOME/.wine-stbc-remastered"\n'
+        'exec bash "$HOME/bin/stbc-launch.sh"\n')
+    LAUNCHER.chmod(0o755)
+    DESKTOP.parent.mkdir(parents=True, exist_ok=True)
+    DESKTOP.write_text(
+        "[Desktop Entry]\nType=Application\nName=Bridge Commander Remastered\n"
+        f"Exec={LAUNCHER}\nIcon=applications-games\nTerminal=false\n"
+        "Categories=Game;\nStartupNotify=false\n")
+
+
+def check_version(z):
+    h = hashlib.sha256()
+    with open(z, "rb") as f:
+        while b := f.read(1 << 20):
+            h.update(b)
+    if h.hexdigest() == KNOWN_SHA256:
+        print("Checksum: matches GameFront's v1.2 file")
+    else:
+        print(f"Checksum: differs from GameFront's v1.2 file ({h.hexdigest()})")
+        print("          Expected if it came from ModDB or Nexus.")
+
+
 def main():
     if DST.exists():
         stop(f"{DST} already exists. To start over, delete it first:\n  rm -rf {DST}")
@@ -122,17 +177,9 @@ def main():
     if len(exes) != 1:
         stop(f"expected one stbc.exe in {SRC}, found {len(exes)}.")
 
-    z = find_zip()
+    z = find_zip(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f"Mod file: {z}")
-    h = hashlib.sha256()
-    with open(z, "rb") as f:
-        while b := f.read(1 << 20):
-            h.update(b)
-    if h.hexdigest() == KNOWN_SHA256:
-        print("Checksum: matches GameFront's v1.2 file")
-    else:
-        print(f"Checksum: differs from GameFront's v1.2 file ({h.hexdigest()})")
-        print("          Expected if it came from ModDB or Nexus.")
+    check_version(z)
 
     with zipfile.ZipFile(z) as zf:
         files = plan(zf)
@@ -161,44 +208,11 @@ def main():
         if saves.is_dir():
             saves.rename(game / "saves-original-game")
             saves.mkdir()
-        for name in REPLACED:
-            old = child(game, name)
-            if old.is_dir():
-                shutil.rmtree(old)
-
-        print(f"Adding the mod ({len(files)} files)...")
-        skipped, cache = [], {}
-        for info, parts in files:
-            folder = game
-            for n, part in enumerate(parts[:-1]):
-                key = tuple(x.lower() for x in parts[:n + 1])
-                if key not in cache:
-                    cache[key] = child(folder, part)
-                    cache[key].mkdir(exist_ok=True)
-                folder = cache[key]
-            target = folder / parts[-1]
-            if len(parts) == 1:
-                target = child(game, parts[-1])
-                # Keep the working screen settings, and the known stbc.exe and DLLs
-                if target.exists() and target.suffix.lower() in (".cfg", ".exe", ".dll"):
-                    skipped.append(parts[-1])
-                    target = target.with_name(target.name + ".from-mod")
-            with zf.open(info) as a, open(target, "wb") as b:
-                shutil.copyfileobj(a, b, 1 << 20)
+        skipped = add_mod(zf, files, game)
         set_4gb_flag(game / exes[0].name)
         zoom_fixed = fix_zoom_keys(game)
 
-    LAUNCHER.write_text(
-        "#!/usr/bin/env bash\n"
-        "# Starts the Remastered copy using the normal Bridge Commander launcher\n"
-        'export WINEPREFIX="$HOME/.wine-stbc-remastered"\n'
-        'exec bash "$HOME/bin/stbc-launch.sh"\n')
-    LAUNCHER.chmod(0o755)
-    DESKTOP.parent.mkdir(parents=True, exist_ok=True)
-    DESKTOP.write_text(
-        "[Desktop Entry]\nType=Application\nName=Bridge Commander Remastered\n"
-        f"Exec={LAUNCHER}\nIcon=applications-games\nTerminal=false\n"
-        "Categories=Game;\nStartupNotify=false\n")
+    write_launcher()
     TMP.rename(DST)
 
     # Wine can't read the Pi's graphics memory size and assumes 128 MB. The mod's textures
