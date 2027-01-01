@@ -116,10 +116,15 @@ Typical frame rates at 1920x1080 with everything on HIGH, as each one was added:
 | --- | --- | --- | --- | --- | --- |
 | Battle, one Prometheus against one Kessok Heavy | 15 fps | 15 fps | 21 to 22 fps | 30 to 31 fps | not measured |
 | Battle, four ships | not measured | not measured | 18 to 25 fps | 29 to 31 fps | 60 fps |
+| Battle, eight ships | not measured | not measured | not measured | not measured | mostly 55 to 61 fps |
 | Bridge and Quick Battle setup screens | 19 to 20 fps | 33 fps | 33 fps | 36 fps | 60 fps |
 | Main menu | 20 fps | 20 fps | not noted | 21 fps | 32 fps |
 
-The game limits itself to 60 fps. Each battle figure comes from a single battle, so treat them as approximate. With everything on, the four-ship battle never dropped below 56 fps in any one second, and everything looked fine. Battles with more than four ships haven't been tried, and none of this has been measured at 1280x1024.
+The game limits itself to 60 fps. Each battle figure comes from a single battle, so treat them as approximate. With everything on, the four-ship battle never dropped below 56 fps in any one second, and everything looked fine.
+
+The eight-ship battle dipped to about 34 to 43 fps for roughly 15 seconds at its busiest, with a few shorter dips, but it didn't feel choppy. During the dips, the game's two busiest threads each used nearly a full processor core, so eight ships is probably about where the Pi starts to reach its limit. Memory use stayed under 1 GB, and the Pi peaked at 67°C without slowing itself down.
+
+Battles with more than eight ships haven't been tried, and none of this has been measured at 1280x1024.
 
 Each script has `--undo`, which turns off that fix and leaves the others alone.
 
