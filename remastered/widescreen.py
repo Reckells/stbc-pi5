@@ -124,7 +124,7 @@ def main():
         print(f"Video choice {'restored' if args else 'fixed'} in {p.name}")
     for p in unknown:
         print(f"NOTE: {p.name} picks 1080p videos in a way this script doesn't know. The game may close when it plays one.")
-    print(f"Remastered now runs at {width}x{height}. The original game is still at 1280x1024.")
+    print(f"Remastered now runs at {width}x{height}. The original game, if you have it, stays at 1280x1024.")
 
 
 main()

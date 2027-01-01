@@ -41,7 +41,7 @@ It uses the GOG offline installer and the mod's zip from your `Downloads` folder
 
 `python3 ~/stbc-pi5/install.py --help` lists the options, such as `--1280x1024` and `--wheel-speed`. With `--start-over` it builds a new copy and moves the old one aside.
 
-**What has been tested:** the whole script ran on a PC with the same Wine 11.4, a stand-in game installer and a small stand-in mod. It hasn't been run on a Pi with the real files yet, and the Box64, Wine and kernel step hasn't been tested at all.
+**What has been tested:** on 31 December 2026 it ran from start to finish on this Pi with the real installer and mod, using the Box64 and Wine already there. The step that installs Box64, Wine and the kernel hasn't been tested.
 
 To set up the original game, or to do each step yourself, use the steps below.
 
@@ -164,7 +164,7 @@ If you only play Remastered, this packs the original game and its saves into one
 python3 ~/stbc-pi5/archive-original.py
 ```
 
-It checks every stored file against the original, then asks before deleting the game from the Pi. It also prints the command that brings it back. Remastered doesn't need the original game once it's set up. This has only been tested with stand-in files.
+It checks every stored file against the original, then asks before deleting the game from the Pi. It also prints the command that brings it back. Remastered doesn't need the original game once it's set up. Storing the game worked on this Pi with an exFAT drive. Bringing it back has only been tested with stand-in files.
 
 ## Optional: faster NVMe
 
