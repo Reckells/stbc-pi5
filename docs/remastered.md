@@ -15,7 +15,17 @@ Do the [main setup](../README.md#setup) first, including the video and cursor se
 python3 remastered/setup-remastered.py
 ```
 
-3. Start **Bridge Commander Remastered** from **Menu > Games**.
+3. Run the scripts for the extras you want, in this order. The setup script already applies the stutter and zoom key fixes, but not these:
+
+```bash
+python3 remastered/widescreen.py           # 1920x1080
+python3 remastered/skip-wait.py            # these three make the game faster
+python3 remastered/skip-wait-battle.py
+python3 remastered/fast-buffers.py
+```
+
+4. Start **Bridge Commander Remastered** from **Menu > Games**.
+5. Open **Configure** and set every graphics option to **HIGH**. The frame rates on this page were measured that way unless a table says otherwise. If you ran `widescreen.py`, don't change the resolution there.
 
 If the script can't tell which zip is the mod, add the zip's path to the end of the command.
 
@@ -28,9 +38,9 @@ If the script can't tell which zip is the mod, add the zip's path to the end of 
 - applies the stutter and zoom key fixes below
 - adds a launcher and a menu entry
 
-**What has been tested:** an earlier version of this script set up the copy that runs on the Pi. The two fixes were then applied there by hand and confirmed. Since they were added to the script, it has only been tested with stand-in files.
+**What has been tested:** on 31 December 2026, both games were built again from this guide on the same Pi, reusing the installed Box64 and Wine. With every script above, a four-ship battle at 1920x1080 on HIGH ran mostly at 60 to 61 fps. It dropped as low as 17 fps for a few seconds near the end, when the graphics chip was fully busy. A brand-new system hasn't been tried.
 
-The widescreen and speed scripts below are separate and optional. All of them have run on the Pi. If you set up the mod again, run them again too.
+The [widescreen](#optional-widescreen-at-1920x1080) and [speed](#optional-speed-fixes) scripts are optional, and each section below explains what they do. If you set up the mod again, run them again too.
 
 To remove the mod, delete the copy, its launcher and its menu entry. This also deletes any saves made in the Remastered copy:
 

@@ -55,9 +55,16 @@ If you have other GOG installers in that folder, type the full file name instead
 
 ### 3. Install the launcher
 
-Download this repository, open a terminal in its folder, and run:
+Download this repository:
 
 ```bash
+git clone https://github.com/Reckells/stbc-pi5 ~/stbc-pi5
+```
+
+Then run these from its folder:
+
+```bash
+cd ~/stbc-pi5
 mkdir -p ~/bin ~/.local/share/applications
 install -m 755 launcher/stbc-launch.sh ~/bin/
 sed "s|@HOME@|$HOME|" launcher/stbc.desktop.in > ~/.local/share/applications/stbc.desktop
