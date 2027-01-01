@@ -89,7 +89,7 @@ python3 remastered/fix-zoom-keys.py
 
 With the fix, the Destroy order stayed on in the game.
 
-The mouse wheel changes speed in both versions of the game, so it still cancels orders. To make it zoom instead, add `--wheel-zoom`. You then set speed with the number keys. This option hasn't been confirmed in the game.
+The mouse wheel changes speed in both versions of the game, so it still cancels orders. To make it zoom instead, add `--wheel-zoom`. You then set speed with the number keys. This option works in the game too.
 
 `--undo` brings back the mod's own key settings, including the speed change on `=` and `-`.
 
