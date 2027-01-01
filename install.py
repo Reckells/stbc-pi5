@@ -16,7 +16,7 @@ right page, waits for the download to finish and carries on by itself.
 It makes one copy of the game, in ~/.wine-stbc-remastered. If you already have the
 original game in ~/.wine-stbc, it isn't used or changed.
 """
-import argparse, importlib.util, os, re, shutil, subprocess, sys, time, zipfile
+import argparse, importlib.util, os, re, shutil, subprocess, sys, threading, time, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -73,40 +73,98 @@ def output(*cmd):
 
 # --- Wine and Box64 ---------------------------------------------------------
 
+CONFIG = Path("/boot/firmware/config.txt")
+KERNEL = "kernel=kernel8.img"
+MANAGE = HOME / "pi-apps/manage"
+WINE_RECIPE = HOME / "pi-apps/apps/Wine (x64)/install-64"
+TESTED_WINE = "11.4"
+
+
+def write_config(text):
+    """Replace the Pi's config.txt, keeping a copy of the one before. Return True if it worked."""
+    new = HOME / ".stbc-config.new"
+    new.write_text(text)
+    backup = CONFIG.with_name("config.txt.before-stbc")
+    ok = (subprocess.run(["sudo", "cp", str(CONFIG), str(backup)]).returncode == 0
+          and subprocess.run(["sudo", "cp", str(new), str(CONFIG)]).returncode == 0
+          and CONFIG.read_text() == text)
+    new.unlink()
+    subprocess.run(["sync"])
+    return ok
+
+
+def reboot(after):
+    print(after)
+    if yes("Reboot now? Save anything you have open first."):
+        subprocess.run(["sudo", "reboot"])
+    sys.exit()
+
+
+def missing_programs():
+    return [c for c in ("box64", "wine", "wineserver", "wineboot") if not shutil.which(c)]
+
+
 def check_system():
     """Install Box64 and Wine through Pi-Apps if they're missing."""
-    missing = [c for c in ("box64", "wine", "wineserver") if not shutil.which(c)]
     if os.sysconf("SC_PAGESIZE") != 4096:
-        config = Path("/boot/firmware/config.txt")
-        line = "kernel=kernel8.img"
-        if not config.is_file():
+        again = "After the reboot, run the same command again to carry on."
+        if not CONFIG.is_file():
             stop("Wine needs the 4K page size kernel. See step 1 of the README.")
-        if line in config.read_text().splitlines():
-            stop("the 4K page size kernel is set but not running yet. Reboot, then run this again.")
-        if not yes(f"Wine needs a different version of the Pi's kernel (4K page size).\n"
-                   f"Add '{line}' to {config}?"):
+        text = CONFIG.read_text()
+        if KERNEL in text.splitlines():
+            reboot(f"The 4K page size kernel is set, but it only starts after a reboot. {again}")
+        if not yes(f"Wine needs the Pi's other kernel, the one with 4K page size.\nAdd '{KERNEL}' to {CONFIG}?"):
             stop("nothing was changed.")
-        if subprocess.run(["sudo", "tee", "-a", str(config)], input=f"\n[pi5]\n{line}\n", text=True,
-                          stdout=subprocess.DEVNULL).returncode:
-            stop(f"couldn't change {config}.")
-        stop("that's done. Reboot the Pi, then run this again to carry on.")
+        if not write_config(text.rstrip("\n") + f"\n\n[pi5]\n{KERNEL}\n"):
+            stop(f"couldn't change {CONFIG}. The old one is saved next to it as config.txt.before-stbc.")
+        reboot(f"The kernel is set. {again}")
+    missing = missing_programs()
     if not missing:
         return
     print("Missing: " + ", ".join(missing))
-    if not yes("Install Box64 and Wine with Pi-Apps now? It asks for your password and can take a while."):
+    if not yes("Install Box64 and Wine with Pi-Apps now? It downloads about 600 MB and asks for your password."):
         stop("Box64 and Wine are needed. See step 1 of the README.")
-    manage = HOME / "pi-apps/manage"
-    if not manage.is_file():
+    if subprocess.run(["sudo", "-v"]).returncode:
+        stop("your password is needed to install them.")
+    done = threading.Event()
+
+    def keep_password():
+        while not done.wait(60):
+            subprocess.run(["sudo", "-n", "-v"], stderr=subprocess.DEVNULL)
+
+    threading.Thread(target=keep_password, daemon=True).start()
+    try:
+        install_programs(missing)
+    finally:
+        done.set()
+
+
+def install_programs(missing):
+    if not MANAGE.is_file():
+        step("Installing Pi-Apps")
         script = output("wget", "-qO-", PI_APPS)
         if not script.startswith("#!"):
             stop("couldn't download Pi-Apps. Is the Pi online?")
-        subprocess.run(["bash", "-c", script, "bash"])
-    if manage.is_file():
-        for app in ("Box64", "Wine (x64)"):
-            subprocess.run([str(manage), "install-if-not-installed", app])
-    missing = [c for c in ("box64", "wine", "wineserver") if not shutil.which(c)]
-    if missing:
-        stop(f"Pi-Apps didn't install {', '.join(missing)}. Look at its messages above.")
+        subprocess.run(["bash", "-c", script, "bash"], cwd=HOME)
+        if not MANAGE.is_file():
+            stop("Pi-Apps didn't install. Look at its messages above, then run this again.")
+    found = re.search(r"(?m)^version=(\S+)", WINE_RECIPE.read_text()) if WINE_RECIPE.is_file() else None
+    if "wine" in missing and (not found or found[1] != TESTED_WINE):
+        print(f"\nPi-Apps now offers Wine {found[1] if found else '(version unknown)'}, but this was tested with "
+              f"{TESTED_WINE}.\nThe game may still work, but the fix that speeds up battles most won't.")
+        if not yes("Carry on with this version?"):
+            stop("Wine wasn't installed.")
+    for app, needed in (("Box64", "box64"), ("Wine (x64)", "wine")):
+        # Wine's own entry can bring in Box64, so look again before each one
+        if needed not in missing_programs() and not (needed == "wine" and missing_programs()):
+            continue
+        step(f"Installing {app}. This can take a while.")
+        if subprocess.run([str(MANAGE), "install", app], cwd=HOME).returncode:
+            stop(f"Pi-Apps couldn't install {app}. Look at its messages above, then run this again.")
+    if missing_programs():
+        stop(f"Pi-Apps finished, but these are still missing: {', '.join(missing_programs())}.")
+    print("Installed " + output("box64", "--version").strip().splitlines()[-1]
+          + " and " + output("wine", "--version").strip().splitlines()[-1])
 
 
 # --- the two downloads ------------------------------------------------------

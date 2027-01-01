@@ -33,7 +33,7 @@ python3 ~/stbc-pi5/install.py
 
 It uses the GOG offline installer and the mod's zip from your `Downloads` folder. If one is missing, it opens the page to get it from, waits for the download to finish and carries on. It can't download them without you, because GOG needs your sign-in. After that it works by itself:
 
-- installs Box64 and Wine through Pi-Apps if they're missing, after asking. If the Pi needs the 4K page size kernel, it sets that first and asks you to reboot and run it again.
+- installs Box64 and Wine through Pi-Apps if they're missing, after asking. If the Pi needs the 4K page size kernel, it sets that first, offers to reboot, and carries on when you run the same command again. If Pi-Apps has moved on from the tested Wine 11.4, it says so and asks first.
 - installs the game and the mod in `~/.wine-stbc-remastered`
 - applies the video, cursor, stutter, zoom key, widescreen and speed fixes
 - sets the graphics to HIGH and makes the mouse wheel zoom
@@ -41,7 +41,9 @@ It uses the GOG offline installer and the mod's zip from your `Downloads` folder
 
 `python3 ~/stbc-pi5/install.py --help` lists the options, such as `--1280x1024` and `--wheel-speed`. With `--start-over` it builds a new copy and moves the old one aside.
 
-**What has been tested:** on 31 December 2026 it ran from start to finish on this Pi with the real installer and mod, using the Box64 and Wine already there. The game it built opened at 1920x1080 with the graphics on HIGH, the mouse wheel zoomed without cancelling the Destroy order, and a battle with eight ships felt smooth. The step that installs Box64, Wine and the kernel hasn't been tested.
+**What has been tested:** on 31 December 2026 it ran from start to finish on this Pi with the real installer and mod, using the Box64 and Wine already there. The game it built opened at 1920x1080 with the graphics on HIGH, the mouse wheel zoomed without cancelling the Destroy order, and a battle with eight ships felt smooth. The step that installs Box64, Wine and the kernel has only been tested with stand-ins.
+
+To remove it all again, run `python3 ~/stbc-pi5/uninstall.py`. It shows what it found and asks before removing the game, Wine and Box64, and the kernel setting. It keeps your `Downloads` folder and an original game in `~/.wine-stbc`. It has only been tested with stand-ins too.
 
 To set up the original game, or to do each step yourself, use the steps below.
 
